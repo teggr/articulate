@@ -4,14 +4,12 @@ image: teggr/articulate
 servers:
   web:
     hosts:
-      - 167.233.69.173
-    options:
-      add-host: host.docker.internal:host-gateway
+      - 100.81.113.45
     labels:
-      traefik.http.routers.articulate.rule: "Host(`articulate.me.uk`) || Host(`www.articulate.me.uk`)"
-      traefik.http.routers.articulate.entrypoints: "websecure"
-      traefik.http.routers.articulate.tls: "true"
-      traefik.http.routers.articulate.tls.certresolver: "letsencrypt"
+      traefik.http.routers.articulate-web.rule: "Host(`articulate.rebelcraft.dev`)"
+      traefik.http.routers.articulate-web.entrypoints: "websecure"
+      traefik.http.routers.articulate-web.tls: "true"
+      traefik.http.routers.articulate-web.tls.certresolver: "letsencrypt"
 
 env:
   clear:
@@ -31,7 +29,7 @@ registry:
     - DOCKER_PASSWORD
 
 ssh:
-  user: root
+  user: ubuntu
   port: 22
   key_path:
     - PRIVATE_KEY
@@ -40,6 +38,7 @@ ssh:
   strict_host_key_checking: false
 
 traefik:
+  image: traefik:v3.6.2
   options:
     publish: "443:443"
     volume: "/etc/deploy4j/letsencrypt:/letsencrypt"
@@ -51,8 +50,16 @@ traefik:
     entryPoints.web.http.redirections.entrypoint.permanent: true
     certificatesResolvers.letsencrypt.acme.email: "robin@tegg.me.uk"
     certificatesResolvers.letsencrypt.acme.storage: "/letsencrypt/acme.json"
-    certificatesResolvers.letsencrypt.acme.httpchallenge: true
-    certificatesResolvers.letsencrypt.acme.httpchallenge.entrypoint: "web"
+    certificatesResolvers.letsencrypt.acme.dnschallenge: true
+    certificatesResolvers.letsencrypt.acme.dnschallenge.provider: "porkbun"
+    certificatesResolvers.letsencrypt.acme.dnschallenge.resolvers: "1.1.1.1:53,8.8.8.8:53"
+    # The host network intercepts direct authoritative DNS queries.
+    certificatesResolvers.letsencrypt.acme.dnschallenge.propagation.disableANSChecks: true
+    certificatesResolvers.letsencrypt.acme.dnschallenge.propagation.requireAllRNS: true
+  env:
+    secret:
+      - PORKBUN_API_KEY
+      - PORKBUN_SECRET_API_KEY
 
 volumes:
   - /articulate-data:/articulate-data
