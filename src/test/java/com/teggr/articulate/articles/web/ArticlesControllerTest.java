@@ -3,12 +3,14 @@ package com.teggr.articulate.articles.web;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
+import org.springframework.context.annotation.Import;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
 import com.teggr.articulate.articles.ArticleResult;
 import com.teggr.articulate.articles.ArticleResponse;
 import com.teggr.articulate.articles.ArticleService;
+import com.teggr.articulate.config.SecurityConfig;
 
 import java.util.List;
 import java.util.Map;
@@ -22,6 +24,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.view;
 
 @WebMvcTest(ArticlesController.class)
+@Import(SecurityConfig.class)
 class ArticlesControllerTest {
 
     @Autowired

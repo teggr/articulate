@@ -9,7 +9,7 @@ public class LandingController {
 
     @GetMapping("/")
     public String landing(Model model) {
-        model.addAttribute("loginUrl", "/login");
+        model.addAttribute("loginUrl", "/oauth2/authorization/auth0");
         return "landingView";
     }
 }
