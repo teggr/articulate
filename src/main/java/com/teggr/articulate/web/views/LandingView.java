@@ -21,7 +21,7 @@ public class LandingView extends J2HtmlView {
     protected DomContent renderMergedOutputModelDomContent(Map<String, Object> model,
                                                            HttpServletRequest request,
                                                            HttpServletResponse response) {
-        String loginUrl = (String) model.getOrDefault("loginUrl", "/login");
+        String loginUrl = (String) model.getOrDefault("loginUrl", "/oauth2/authorization/auth0");
 
         return Page.render(
                 "Articulate",

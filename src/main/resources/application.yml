@@ -3,9 +3,19 @@ spring:
     name: articulate
 
   security:
-    user:
-      name: ${SPRING_SECURITY_USER_NAME:articulate}
-      password: ${SPRING_SECURITY_USER_PASSWORD:change-me}
+    oauth2:
+      client:
+        registration:
+          auth0:
+            provider: auth0
+            client-id: ${AUTH0_CLIENT_ID}
+            client-secret: ${AUTH0_CLIENT_SECRET}
+            authorization-grant-type: authorization_code
+            scope: openid,profile,email
+            redirect-uri: "{baseUrl}/login/oauth2/code/{registrationId}"
+        provider:
+          auth0:
+            issuer-uri: ${AUTH0_ISSUER_URI}
 
   ai:
     google:
@@ -18,14 +28,21 @@ spring:
 
 server:
   port: 8080
+  forward-headers-strategy: framework
+  servlet:
+    session:
+      cookie:
+        secure: ${SESSION_COOKIE_SECURE:true}
+        http-only: true
+        same-site: lax
 
 articulate:
   ai:
     # 0 disables capping. Set e.g. 12000 to test whether large prompts trigger provider 500s.
     max-transcript-chars: 0
   security:
-    remember-me:
-      key: ${ARTICULATE_REMEMBER_ME_KEY:}
+    allowed-emails: ${ARTICULATE_ALLOWED_EMAILS:}
+    base-url: ${ARTICULATE_BASE_URL:http://localhost:8080/}
   data:
     dir: .data
 

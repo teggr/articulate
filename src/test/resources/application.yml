@@ -1,7 +1,28 @@
 spring:
+  security:
+    oauth2:
+      client:
+        registration:
+          auth0:
+            client-id: test-client
+            client-secret: test-secret
+            authorization-grant-type: authorization_code
+            scope: openid,profile,email
+            redirect-uri: "{baseUrl}/login/oauth2/code/{registrationId}"
+        provider:
+          auth0:
+            # Explicit endpoints keep all tests independent of provider discovery.
+            authorization-uri: https://issuer.example/authorize
+            token-uri: https://issuer.example/token
+            jwk-set-uri: https://issuer.example/jwks
   ai:
     openai:
       api-key: test-key
       base-url: http://localhost:1234
       embedding:
         base-url: http://localhost:1234
+
+articulate:
+  security:
+    allowed-emails: ""
+    base-url: https://articulate.example/
