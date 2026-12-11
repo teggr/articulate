@@ -94,9 +94,9 @@ Configuration files:
 
 - Docker image build: `Dockerfile` + `pom.xml` (`io.fabric8:docker-maven-plugin`)
 - deploy4j runtime config: `config/deploy.yml`
+- automated release + deploy pipeline: `.github/workflows/release-and-deploy.yml`
 
-Configure these values in the deploying machine's gitignored `.deploy4j/secrets`
-file or environment:
+Required GitHub secrets for the workflow:
 
 - `DOCKER_USERNAME`
 - `DOCKER_PASSWORD`
@@ -107,22 +107,6 @@ file or environment:
 - `SPRING_SECURITY_USER_NAME`
 - `SPRING_SECURITY_USER_PASSWORD`
 - `ARTICULATE_REMEMBER_ME_KEY`
-- `PORKBUN_API_KEY`
-- `PORKBUN_SECRET_API_KEY`
-
-The configured host uses a Tailscale address; the deploying machine needs
-tailnet access. The service is available at `https://articulate.rebelcraft.dev`
-to clients that can reach the host. Traefik uses Porkbun DNS-01 for Let's
-Encrypt certificates; enable API access for `rebelcraft.dev` in Porkbun and
-provide the Porkbun credentials to Traefik, not the application. No public
-inbound access is required for DNS-01.
-
-Traefik is shared with Storybook Uploader. Its configuration is pinned to
-`v3.6.2` and uses recursive DNS propagation checks because the host network
-intercepts direct authoritative DNS queries. Recursive checks and Let's Encrypt
-validation remain enabled. Keep the two services' Traefik configurations
-aligned; recreating Traefik briefly interrupts both, and a normal deployment
-does not recreate an existing Traefik container to apply configuration changes.
 
 ## Move persisted data to another host
 
