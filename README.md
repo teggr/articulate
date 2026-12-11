@@ -18,12 +18,12 @@ A service for converting YouTube videos into readable blog articles.
 
 | Layer    | Technology                                    |
 |----------|-----------------------------------------------|
-| Backend  | Java 21, Spring Boot 3.5, Spring AI 1.0       |
-| AI model | Gemini 2.5 Flash (via OpenAI-compatible API)  |
+| Backend  | Java 25, Spring Boot 4.0.7, Spring AI 2.0.0-RC1 |
+| AI model | Gemini 2.5 Flash (via Google GenAI)             |
 
 ## Prerequisites
 
-- Java 21+
+- Java 25
 - Maven 3.9+
 - A [Google AI Studio](https://aistudio.google.com/) API key (free tier available)
 - A [Supadata](https://supadata.ai/) API key for transcript retrieval
@@ -31,7 +31,6 @@ A service for converting YouTube videos into readable blog articles.
 ## Running locally
 
 ```bash
-cd backend
 GEMINI_API_KEY=your-key-here \
 SUPADATA_API_KEY=your-key-here \
 SPRING_SECURITY_USER_NAME=articulate \
@@ -48,7 +47,7 @@ export SUPADATA_API_KEY=your-key-here
 export SPRING_SECURITY_USER_NAME=articulate
 export SPRING_SECURITY_USER_PASSWORD=change-me
 export ARTICULATE_REMEMBER_ME_KEY=replace-with-a-stable-secret
-cd backend && mvn spring-boot:run
+mvn spring-boot:run
 ```
 
 Then open `http://localhost:8080/` for the public landing page.
